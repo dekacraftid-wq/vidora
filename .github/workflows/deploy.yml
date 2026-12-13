@@ -16,6 +16,6 @@ jobs:
         run: |
           git config user.name "dekacraftid-wq"
           git config user.email "dekacraftid-wq@users.noreply.github.com"
-          git mv vidora-index-upload.html index.html
+          git mv -f vidora-index-upload.html index.html
           git commit -m "Replace index.html with revised Vidora landing page"
           git push
