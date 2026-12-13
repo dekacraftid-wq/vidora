@@ -1,0 +1,21 @@
+name: Replace index.html with uploaded Vidora landing page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replace-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Move uploaded file to index.html
+        run: |
+          git config user.name "dekacraftid-wq"
+          git config user.email "dekacraftid-wq@users.noreply.github.com"
+          git mv vidora-index-upload.html index.html
+          git commit -m "Replace index.html with revised Vidora landing page"
+          git push
