@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Vidora — Tempel Link Produk, Jadi Video Jualan</title>
+    <meta name="description" content="Vidora bikin video promosi affiliate otomatis dari link produk Shopee & TikTok Shop. Tempel link, pilih gaya, video siap posting. Sekali bayar Rp35.000." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #FFF7EC;
+        --bg-soft: #FFF1DE;
+        --surface: #FFFFFF;
+        --surface-2: #FFF3E2;
+        --ink: #16233F;
+        --ink-soft: #46536E;
+        --line: #F0DFC8;
+        --orange: #F4630A;
+        --orange-deep: #D95304;
+        --orange-soft: #FFE7D1;
+        --navy: #16233F;
+        --navy-2: #1E3157;
+        --on-navy: #FFF7EC;
+        --on-navy-soft: #C9D4EC;
+        --gold: #FFB020;
+        --green: #1E9E6A;
+        --shadow: 0 18px 40px -18px rgba(22, 35, 63, .28);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0E1526;
+          --bg-soft: #131D36;
+          --surface: #182540;
+          --surface-2: #1E3157;
+          --ink: #F4EFE6;
+          --ink-soft: #B9C3D9;
+          --line: #2A3B61;
+          --orange: #FF7A29;
+          --orange-deep: #FF8A47;
+          --orange-soft: #3A2417;
+          --navy: #0A1120;
+          --navy-2: #131D36;
+          --on-navy: #FFF7EC;
+          --on-navy-soft: #B9C3D9;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, svg { max-width: 100%; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 18px; min-height: 60px; }
+      .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+      .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px var(--orange-soft); }
+      .brand small { font-weight: 600; color: var(--ink-soft); font-size: .78rem; letter-spacing: 0; }
+      .navlinks { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+      .navlinks a { text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--ink-soft); padding: 10px 12px; border-radius: 10px; }
+      .navlinks a:hover { color: var(--ink); background: var(--surface-2); }
+      @media (max-width: 720px) { .navlinks a:not(.btn) { display: none; } }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-weight: 700; text-decoration: none; border-radius: 14px;
+        padding: 13px 22px; min-height: 48px; font-size: 1rem; border: 0; cursor: pointer;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(244, 99, 10, .55); }
+      .btn-orange:hover { background: var(--orange-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--orange); color: var(--orange-deep); }
+      .btn-sm { padding: 9px 16px; min-height: 40px; font-size: .92rem; border-radius: 11px; }
+      .btn-wa { background: #22a35c; color: #fff; }
+      .btn-wa:hover { background: #1c8a4d; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 30px; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: 36px; } }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--orange-soft); color: var(--orange-deep);
+        font-weight: 700; font-size: .82rem; padding: 7px 14px; border-radius: 999px;
+      }
+      h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.12; letter-spacing: -.025em; margin: 18px 0 16px; font-weight: 800; }
+      h1 .hl { color: var(--orange); }
+      .hero-sub { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 24px; max-width: 34rem; }
+      .price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+      .price-now { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+      .price-was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: 1.15rem; }
+      .price-tag { background: var(--green); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+      .price-note { color: var(--ink-soft); font-size: .92rem; margin: 0 0 22px; }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero-points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 9px; }
+      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .97rem; }
+      .hero-points .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
+      .hero-points .tick svg { width: 12px; height: 12px; }
+
+      /* Phone mockup */
+      .phone-stage { display: flex; justify-content: center; }
+      .phone {
+        width: min(340px, 88vw); background: var(--navy); border-radius: 38px; padding: 12px;
+        box-shadow: var(--shadow); transform: rotate(2deg);
+      }
+      .phone-screen { background: var(--bg-soft); border-radius: 28px; padding: 18px 16px 20px; overflow: hidden; }
+      @media (prefers-color-scheme: dark) { .phone-screen { background: #0E1526; } }
+      .ps-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
+      .ps-link {
+        display: flex; align-items: center; gap: 8px; background: var(--surface);
+        border: 1.5px dashed var(--orange); border-radius: 12px; padding: 10px 12px;
+        font-size: .8rem; font-weight: 600; color: var(--ink-soft); word-break: break-all;
+      }
+      .ps-link b { color: var(--orange-deep); font-weight: 800; white-space: nowrap; }
+      .ps-product { display: flex; gap: 12px; background: var(--surface); border-radius: 14px; padding: 12px; margin-top: 14px; box-shadow: 0 6px 16px -10px rgba(22,35,63,.25); }
+      .ps-thumb { flex: none; width: 62px; height: 62px; border-radius: 10px; background: linear-gradient(145deg, #FFD9A8, #FF9E57); display: grid; place-items: center; }
+      .ps-product h4 { margin: 0 0 2px; font-size: .86rem; line-height: 1.35; }
+      .ps-product .p-price { color: var(--orange-deep); font-weight: 800; font-size: .95rem; }
+      .ps-product .p-shop { color: var(--ink-soft); font-size: .76rem; font-weight: 600; }
+      .ps-story { margin-top: 14px; display: grid; gap: 8px; }
+      .ps-scene { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 12px; padding: 9px 12px; font-size: .82rem; font-weight: 600; }
+      .ps-scene .n { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--navy); color: var(--on-navy); display: grid; place-items: center; font-size: .74rem; font-weight: 800; }
+      .ps-scene .t { margin-left: auto; color: var(--ink-soft); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+      .ps-render { margin-top: 14px; background: var(--orange); color: #fff; text-align: center; font-weight: 800; border-radius: 12px; padding: 12px; font-size: .92rem; }
+      .ps-done { margin-top: 10px; text-align: center; font-size: .78rem; font-weight: 700; color: var(--green); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 58px 0; }
+      .sec-head { max-width: 640px; margin-bottom: 34px; }
+      .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 10px; font-weight: 800; }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.02rem; }
+      .alt { background: var(--bg-soft); }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+      .step .num { font-size: 2.4rem; font-weight: 800; color: var(--orange); letter-spacing: -.03em; line-height: 1; }
+      .step h3 { margin: 12px 0 6px; font-size: 1.12rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+      /* Styles grid */
+      .styles-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+      .styles-bar .hint { color: var(--ink-soft); font-size: .92rem; font-weight: 600; }
+      .chip-toggle { margin-left: auto; }
+      .styles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 900px) { .styles-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .styles-grid { grid-template-columns: 1fr; } }
+      .style-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; transition: border-color .15s ease, box-shadow .15s ease; }
+      .style-card:hover { border-color: var(--orange); }
+      .style-card[aria-pressed="true"] { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
+      .style-card h3 { margin: 0 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+      .style-card h3 .sw { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--orange); }
+      .style-card p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.5; }
+      .style-count { text-align: center; color: var(--ink-soft); font-weight: 600; margin-top: 20px; font-size: .95rem; }
+      .style-count b { color: var(--ink); }
+
+      /* Engines */
+      .engines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 820px) { .engines { grid-template-columns: 1fr; } }
+      .engine { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 26px 24px; }
+      .engine .tag { display: inline-block; background: rgba(255,255,255,.12); color: var(--on-navy); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+      .engine h3 { margin: 14px 0 6px; font-size: 1.2rem; }
+      .engine p { margin: 0; color: var(--on-navy-soft); font-size: .94rem; }
+      .engine .dur { margin-top: 14px; font-weight: 800; color: var(--gold); font-size: .95rem; }
+      .outputs { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .outputs h3 { margin: 0 0 14px; font-size: 1.05rem; }
+      .outputs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 22px; }
+      @media (max-width: 820px) { .outputs ul { grid-template-columns: 1fr; } }
+      .outputs li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .95rem; }
+      .outputs .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
+      .outputs .tick svg { width: 12px; height: 12px; }
+
+      /* Pricing */
+      .price-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
+      @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
+      .price-card { background: var(--surface); border: 2px solid var(--orange); border-radius: 24px; padding: 32px 30px; box-shadow: var(--shadow); }
+      .price-card .lbl { font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-deep); }
+      .price-big { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 2px; flex-wrap: wrap; }
+      .price-big .now { font-size: 2.9rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+      .price-big .was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: 1.3rem; }
+      .price-card .once { color: var(--ink-soft); font-weight: 600; margin: 0 0 20px; }
+      .incl { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+      .incl li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .97rem; }
+      .incl .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
+      .incl .tick svg { width: 12px; height: 12px; }
+      .pay-note { margin-top: 16px; color: var(--ink-soft); font-size: .86rem; text-align: center; }
+      .bonus-card { background: var(--navy); color: var(--on-navy); border-radius: 24px; padding: 32px 30px; display: flex; flex-direction: column; }
+      .bonus-card .tag { align-self: flex-start; background: var(--gold); color: #231a02; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+      .bonus-card h3 { margin: 16px 0 8px; font-size: 1.45rem; line-height: 1.3; }
+      .bonus-card h3 .gold { color: var(--gold); }
+      .bonus-card p { color: var(--on-navy-soft); margin: 0 0 14px; font-size: .96rem; }
+      .bonus-card .fine { margin-top: auto; font-size: .8rem; color: var(--on-navy-soft); opacity: .85; }
+
+      /* After buy / how to buy */
+      .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+      .flow .step .num { color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .flow .step .num { color: var(--gold); } }
+
+      /* FAQ */
+      .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 22px; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .chev { flex: none; color: var(--orange); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+      .faq details[open ] summary .chev { transform: rotate(45deg); }
+      .faq details p { margin: 0 0 16px; color: var(--ink-soft); font-size: .96rem; }
+
+      /* Final CTA + footer */
+      .final { background: var(--navy); color: var(--on-navy); border-radius: 28px; padding: 44px 34px; text-align: center; }
+      .final h2 { color: var(--on-navy); }
+      .final p { color: var(--on-navy-soft); max-width: 30rem; margin: 0 auto 24px; }
+      .final .price-row { justify-content: center; }
+      .final .price-was { color: var(--on-navy-soft); }
+      footer { padding: 34px 0 10px; }
+      .foot { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; color: var(--ink-soft); font-size: .92rem; }
+      .foot a { font-weight: 700; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; min-height: 36px; }
+      .foot a:hover { color: var(--orange-deep); }
+
+      /* Floating WhatsApp button */
+      .wa-float {
+        position: fixed; right: 18px; z-index: 50;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        display: inline-flex; align-items: center; gap: 9px;
+        background: #22a35c; color: #fff; text-decoration: none;
+        font-weight: 700; font-size: .95rem;
+        padding: 13px 20px 13px 16px; border-radius: 999px;
+        box-shadow: 0 14px 30px -10px rgba(20, 90, 50, .55);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .wa-float:hover { background: #1c8a4d; }
+      .wa-float:active { transform: scale(.97); }
+      .wa-float svg { flex: none; width: 24px; height: 24px; }
+      @media (max-width: 480px) { .wa-float { padding: 12px 17px 12px 14px; font-size: .9rem; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#atas"><span class="dot" aria-hidden="true"></span>Vidora <small>by Ruang Mentor</small></a>
+        <nav class="navlinks" aria-label="Navigasi">
+          <a href="#cara-kerja">Cara Kerja</a>
+          <a href="#gaya">Gaya Konten</a>
+          <a href="#mesin">Mesin Render</a>
+          <a href="#harga">Harga</a>
+          <a class="btn btn-orange btn-sm" href="https://member.ruangmentor.id">Beli Vidora</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="atas">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="pill">Tools video buat affiliate Shopee &amp; TikTok Shop</span>
+            <h1>Tempel Link Produk, <span class="hl">Jadi Video Jualan.</span></h1>
+            <p class="hero-sub">Kamu cukup tempel link produk. Vidora yang baca foto, nama, harga, toko, dan deskripsinya — terus dibikin storyboard dan video promosi hook–demo–CTA yang siap diposting. Ga perlu syuting, ga perlu ngedit manual.</p>
+            <div class="price-row">
+              <span class="price-now">Rp35.000</span>
+              <span class="price-was">Rp100.000</span>
+              <span class="price-tag">Promo</span>
+            </div>
+            <p class="price-note">Sekali bayar. Bukan langganan.</p>
+            <div class="hero-cta">
+              <a class="btn btn-orange" href="https://member.ruangmentor.id">Beli Vidora Sekarang</a>
+              <a class="btn btn-ghost" href="#cara-kerja">Lihat Cara Kerjanya</a>
+            </div>
+            <ul class="hero-points">
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sekali tempel bisa 1–10 link produk sekaligus</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>18 gaya konten, bisa diputar otomatis biar ga monoton</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hasil akhir: video MP4 + voice-over + subtitle + caption siap copy</li>
+            </ul>
+          </div>
+
+          <div class="phone-stage" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <p class="ps-label">1 · Tempel link produk</p>
+                <div class="ps-link"><b>shopee.co.id/…</b><span>link produk ditempel di sini</span></div>
+                <div class="ps-product">
+                  <div class="ps-thumb">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1.1 11a2 2 0 0 1-2 1.8H9.1a2 2 0 0 1-2-1.8L6 8Z" fill="#fff" opacity=".95"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="#F4630A" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </div>
+                  <div>
+                    <h4>Nama produk terbaca otomatis dari link</h4>
+                    <div class="p-price">Rp••.•••</div>
+                    <div class="p-shop">Nama toko · deskripsi ikut terbaca</div>
+                  </div>
+                </div>
+                <p class="ps-label" style="margin-top:16px;">2 · Storyboard jadi sendiri</p>
+                <div class="ps-story">
+                  <div class="ps-scene"><span class="n">1</span>Hook — tarik perhatian<span class="t">0–3 dtk</span></div>
+                  <div class="ps-scene"><span class="n">2</span>Demo — produk dipakai<span class="t">3–7 dtk</span></div>
+                  <div class="ps-scene"><span class="n">3</span>CTA — ajak checkout<span class="t">7–10 dtk</span></div>
+                </div>
+                <div class="ps-render">Render Video</div>
+                <div class="ps-done">✓ Video siap diposting</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARA KERJA -->
+      <section id="cara-kerja" class="alt">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Cara kerjanya simpel, 3 langkah</h2>
+            <p>Dari link produk mentah sampai video jadi, semua dijalanin Vidora. Kamu tinggal pilih produknya.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num">01</div>
+              <h3>Tempel 1–10 link produk</h3>
+              <p>Copy link produk dari Shopee atau TikTok Shop, tempel ke Vidora. Sekali jalan bisa sampai 10 link, jadi stok konten seminggu bisa dibikin dalam sekali duduk.</p>
+            </div>
+            <div class="step">
+              <div class="num">02</div>
+              <h3>Produk dianalisis otomatis</h3>
+              <p>Foto, nama produk, harga, nama toko, dan deskripsi dibaca otomatis dari link-nya. Kamu ga perlu ketik ulang atau screenshot satu-satu.</p>
+            </div>
+            <div class="step">
+              <div class="num">03</div>
+              <h3>Storyboard &amp; video digenerate</h3>
+              <p>Vidora nyusun storyboard hook–demo–CTA, lalu render jadi video lengkap dengan voice-over dan subtitle. Tinggal download dan posting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAYA KONTEN -->
+      <section id="gaya">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>18 gaya konten dalam satu aplikasi</h2>
+            <p>Satu produk bisa dibikin jadi 1–10 video. Gayanya bisa diputar otomatis, atau pakai gaya yang sama dengan hook yang beda — biar kontenmu ga gitu-gitu aja.</p>
+          </div>
+          <div class="styles-bar">
+            <span class="hint">Klik gaya buat nandain favoritmu:</span>
+            <span class="chip-toggle hint" id="style-count-label">0 dari 18 dipilih</span>
+          </div>
+          <div class="styles-grid" id="styles-grid"></div>
+          <p class="style-count">Total <b>18 gaya</b> — dari yang soft selling sampai hard selling, tinggal sesuaikan sama produkmu.</p>
+        </div>
+      </section>
+
+      <!-- MESIN RENDER -->
+      <section id="mesin" class="alt">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>3 mesin render, pilih sesuai kebutuhan</h2>
+            <p>Mau video AI yang gerak beneran, atau yang ringan dan cepat — Vidora nyediain tiga pilihan mesin render.</p>
+          </div>
+          <div class="engines">
+            <div class="engine">
+              <span class="tag">Video AI Asli</span>
+              <h3>Muse</h3>
+              <p>Video digenerate AI dari foto produk — ada gerakan dan aksinya, bukan gambar diam. Cocok buat konten yang pengen kelihatan hidup.</p>
+              <div class="dur">Durasi 10 detik</div>
+            </div>
+            <div class="engine">
+              <span class="tag">Video AI</span>
+              <h3>Nexabot</h3>
+              <p>Mesin render AI alternatif dengan pilihan durasi lebih panjang. Pas buat produk yang butuh demo sedikit lebih lama.</p>
+              <div class="dur">Durasi 10 / 15 detik</div>
+            </div>
+            <div class="engine">
+              <span class="tag">Slide &amp; Zoom</span>
+              <h3>Remotion</h3>
+              <p>Render dari foto produk dengan efek slide dan zoom. Ringan, cepat, dan tetap rapi — enak buat produksi konten massal.</p>
+              <div class="dur">Cepat &amp; ringan</div>
+            </div>
+          </div>
+          <div class="outputs">
+            <h3>Yang kamu dapat dari setiap render</h3>
+            <ul>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Film MP4 gabungan, lengkap dengan voice-over dan subtitle</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cover / thumbnail buat videonya</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Caption + hashtag siap copy, tinggal tempel pas posting</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HARGA + BONUS -->
+      <section id="harga">
+        <div class="wrap">
+          <div class="sec-head center">
+            <h2>Sekali bayar, langsung bisa dipakai</h2>
+            <p>Ga ada biaya bulanan. Bayar sekali, akses Vidora kebuka di member area.</p>
+          </div>
+          <div class="price-grid">
+            <div class="price-card">
+              <div class="lbl">Vidora — Akses Penuh</div>
+              <div class="price-big"><span class="now">Rp35.000</span><span class="was">Rp100.000</span></div>
+              <p class="once">Harga promo, sekali bayar.</p>
+              <ul class="incl">
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aplikasi Vidora — tempel 1–10 link produk Shopee &amp; TikTok Shop</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Analisis produk otomatis: foto, nama, harga, toko, deskripsi</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>18 gaya konten + storyboard hook–demo–CTA otomatis</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>3 mesin render: Muse, Nexabot, dan Remotion</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Video MP4 + voice-over + subtitle, cover, caption &amp; hashtag</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Video tutorial pemakaian, dijelasin langkah demi langkah</li>
+              </ul>
+              <a class="btn btn-orange" href="https://member.ruangmentor.id" style="width:100%;">Beli Vidora — Rp35.000</a>
+              <p class="pay-note">Pembayaran diproses oleh Deka Craft, mitra pembayaran resmi Ruang Mentor.</p>
+            </div>
+            <div class="bonus-card">
+              <span class="tag">Bonus Pembelian</span>
+              <h3>Panduan daftar Muse, klaim token tambahan sampai <span class="gold">1 Milyar</span></h3>
+              <p>Setiap pembelian Vidora dapat bonus panduan cara daftar Muse dan klaim token tambahannya — biar kuota render video AI kamu makin lega.</p>
+              <p>Panduannya ada di member area bareng materi Vidora, tinggal ikutin langkahnya.</p>
+              <p class="fine">Jumlah token yang didapat mengikuti penawaran yang tampil di aplikasi Muse saat kamu daftar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA BELI -->
+      <section id="cara-beli" class="alt">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Cara belinya</h2>
+            <p>Semua lewat member area Ruang Mentor. Habis bayar, akses kebuka otomatis — ga perlu nunggu dikirim manual.</p>
+          </div>
+          <div class="flow">
+            <div class="step">
+              <div class="num">01</div>
+              <h3>Daftar di member area</h3>
+              <p>Klik tombol beli, daftar pakai akun Google di member.ruangmentor.id. Cepat, ga pakai form panjang.</p>
+            </div>
+            <div class="step">
+              <div class="num">02</div>
+              <h3>Bayar pakai QRIS / VA</h3>
+              <p>Selesaikan pembayaran Rp35.000 lewat QRIS atau virtual account. Semua e-wallet dan bank bisa.</p>
+            </div>
+            <div class="step">
+              <div class="num">03</div>
+              <h3>Akses kebuka otomatis</h3>
+              <p>Di member area (LMS) langsung muncul link download Vidora berupa Google Drive, plus video tutorial bonusnya. Link akses juga dikirim ke email kamu.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head center">
+            <h2>Sering ditanyakan</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Vidora itu aplikasi apa?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Vidora adalah aplikasi pembuat video promosi buat affiliate. Kamu tempel link produk Shopee atau TikTok Shop, Vidora membaca data produknya secara otomatis, lalu menyusun storyboard dan merender video promosi hook–demo–CTA yang siap diposting.</p>
+            </details>
+            <details>
+              <summary>Bayarnya sekali atau langganan?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Sekali bayar Rp35.000 (harga promo dari Rp100.000). Ga ada biaya bulanan buat akses Vidoranya.</p>
+            </details>
+            <details>
+              <summary>Habis bayar, saya dapatnya di mana?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Di member area Ruang Mentor. Di sana ada link download Vidora berupa Google Drive dan video tutorial bonusnya. Akses kebuka otomatis begitu pembayaran berhasil, dan link-nya juga dikirim ke email kamu.</p>
+            </details>
+            <details>
+              <summary>Cara pakainya susah ga?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Ga. Alurnya cuma tempel link, pilih gaya, render. Buat yang baru pertama kali, ada video tutorial yang jelasin pemakaiannya langkah demi langkah di member area.</p>
+            </details>
+            <details>
+              <summary>Bonus token Muse itu gimana?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Setiap pembelian Vidora dapat bonus panduan daftar Muse dan cara klaim token tambahannya sampai 1 Milyar, mengikuti penawaran yang tampil di aplikasi Muse saat kamu daftar. Panduannya ada di member area.</p>
+            </details>
+            <details>
+              <summary>Bisa bikin video buat produk apa saja?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Bisa buat produk apa pun yang ada link-nya di Shopee atau TikTok Shop. Satu produk bisa dibikin 1–10 video dengan 18 pilihan gaya konten, dari POV dan unboxing sampai flash sale.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section style="padding-top:0;">
+        <div class="wrap">
+          <div class="final">
+            <h2>Mulai bikin video jualan tanpa syuting</h2>
+            <p>Tempel link produk pertamamu hari ini. Vidora yang ngerjain sisanya.</p>
+            <div class="price-row">
+              <span class="price-now">Rp35.000</span>
+              <span class="price-was">Rp100.000</span>
+            </div>
+            <a class="btn btn-orange" href="https://member.ruangmentor.id">Beli Vidora Sekarang</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 Ruang Mentor · Vidora</span>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20Vidora." target="_blank" rel="noopener" aria-label="Tanya-tanya dulu lewat WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.94 6.45 17.5 2 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.5 0 8.14 3.64 8.14 8.11 0 4.48-3.64 8.12-8.14 8.12Zm4.46-6.08c-.25-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.64.79-.79.96-.14.16-.29.18-.54.06-.25-.12-1.03-.38-1.97-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.18.31-.58.31-1.08.22-1.18-.08-.1-.23-.16-.48-.27Z"/></svg>
+      Tanya via WA
+    </a>
+
+    <script>
+      (function () {
+        var styles = [
+          ["POV", "Sudut pandang orang pertama — penonton ngerasa lagi pakai produknya sendiri."],
+          ["Unboxing", "Momen buka paket yang selalu bikin penasaran, dari segel sampai isi dalamnya."],
+          ["Review Jujur", "Bahas kelebihan dan kekurangan apa adanya, gaya review yang dipercaya penonton."],
+          ["Before–After", "Tunjukin kondisi sebelum dan sesudah pakai produk, bedanya kelihatan jelas."],
+          ["Masalah → Solusi", "Mulai dari masalah yang relatable, produknya datang sebagai jawaban."],
+          ["Demo / Cara Pakai", "Praktek langsung cara pakai produknya, langkah demi langkah."],
+          ["Perbandingan Harga", "Bandingin harga dan isi paket biar penonton ngerasa dapat deal terbaik."],
+          ["Racun TikTok", "Gaya racun khas TikTok: barang yang katanya wajib punya, susah ditolak."],
+          ["Testimoni 7 Hari", "Cerita hasil pemakaian selama 7 hari, terasa nyata dan meyakinkan."],
+          ["Soft Selling", "Jualan halus lewat cerita dan manfaat, tanpa kesan maksa beli."],
+          ["Hard Selling / Flash Sale", "Tekanan waktu dan stok terbatas — buat momen promo dan flash sale."],
+          ["ASMR", "Fokus ke suara-suara produk yang satisfying, minim ngomong."],
+          ["Try-On", "Produk dipakai langsung — fashion, aksesoris, sampai perlengkapan harian."],
+          ["GRWM", "Get Ready With Me: produk masuk ke rutinitas harian secara natural."],
+          ["Barang Unik", "Produk anti-mainstream yang bikin penonton berhenti scroll karena penasaran."],
+          ["Reaksi Pertama Coba", "Ekspresi dan kesan pertama pas nyobain produk, spontan dan jujur."],
+          ["Tips Cepat", "Satu tips praktis yang berhubungan sama produk, dibawain singkat padat."],
+          ["B-Roll Aesthetic", "Cuplikan-cuplikan cantik dengan musik, buat kesan premium dan rapi."]
+        ];
+        var grid = document.getElementById("styles-grid");
+        var label = document.getElementById("style-count-label");
+        var picked = 0;
+        styles.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "style-card";
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = "<h3><span class='sw' aria-hidden='true'></span>" + s[0] + "</h3><p>" + s[1] + "</p>";
+          b.addEventListener("click", function () {
+            var on = b.getAttribute("aria-pressed") === "true";
+            b.setAttribute("aria-pressed", on ? "false" : "true");
+            picked += on ? -1 : 1;
+            label.textContent = picked + " dari 18 dipilih";
+          });
+          grid.appendChild(b);
+        });
+      })();
+    </script>
+  </body>
+</html>
