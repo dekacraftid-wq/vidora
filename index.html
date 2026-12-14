@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Vidora — Tempel Link Produk, Jadi Video Jualan</title>
-    <meta name="description" content="Vidora bikin video promosi affiliate otomatis dari link produk Shopee & TikTok Shop. Tempel link, pilih gaya, video siap posting. Sekali bayar Rp35.000." />
+    <title>Webinar Vidora — Bikin Video Affiliate Tinggal Tempel Link</title>
+    <meta name="description" content="Live webinar Sabtu 19 Desember 2026 jam 20.00 WIB. Belajar bikin video affiliate pakai Vidora dari link produk Shopee & TikTok, pulang bawa aplikasinya. Harga promo Rp69.000 pakai kupon RUANGMENTOR, khusus 50 orang pertama." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -68,7 +68,19 @@
       a { color: inherit; }
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-      /* ---------- Top nav ---------- */
+      /* ---------- Announcement + top nav ---------- */
+      .announce {
+        background: var(--navy); color: var(--on-navy);
+        text-align: center; font-weight: 700; font-size: .9rem;
+        padding: 10px 16px; line-height: 1.45;
+      }
+      .announce .live-dot {
+        display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: #FF4D4D; margin-right: 8px; vertical-align: 1px;
+        box-shadow: 0 0 0 4px rgba(255, 77, 77, .25);
+      }
+      .announce .sep { color: var(--gold); margin: 0 6px; }
+      .announce .promo { color: var(--gold); }
       .topbar {
         position: sticky; top: 0; z-index: 40;
         background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -82,12 +94,13 @@
       .navlinks { margin-left: auto; display: flex; gap: 4px; align-items: center; }
       .navlinks a { text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--ink-soft); padding: 10px 12px; border-radius: 10px; }
       .navlinks a:hover { color: var(--ink); background: var(--surface-2); }
-      @media (max-width: 720px) { .navlinks a:not(.btn) { display: none; } }
+      @media (max-width: 820px) { .navlinks a:not(.btn) { display: none; } }
 
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         font-weight: 700; text-decoration: none; border-radius: 14px;
         padding: 13px 22px; min-height: 48px; font-size: 1rem; border: 0; cursor: pointer;
+        font-family: inherit;
         transition: transform .15s ease, background .15s ease;
       }
       .btn:active { transform: scale(.98); }
@@ -98,32 +111,64 @@
       .btn-sm { padding: 9px 16px; min-height: 40px; font-size: .92rem; border-radius: 11px; }
       .btn-wa { background: #22a35c; color: #fff; }
       .btn-wa:hover { background: #1c8a4d; }
+      .btn-wa svg { width: 20px; height: 20px; flex: none; }
 
       /* ---------- Hero ---------- */
-      .hero { padding: 56px 0 30px; overflow: hidden; }
-      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; }
-      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: 36px; } }
+      .hero { padding: 52px 0 34px; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 44px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: 34px; } }
       .pill {
         display: inline-flex; align-items: center; gap: 8px;
         background: var(--orange-soft); color: var(--orange-deep);
-        font-weight: 700; font-size: .82rem; padding: 7px 14px; border-radius: 999px;
+        font-weight: 700; font-size: .85rem; padding: 7px 14px; border-radius: 999px;
       }
-      h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.12; letter-spacing: -.025em; margin: 18px 0 16px; font-weight: 800; }
+      .pill .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #E5322D; box-shadow: 0 0 0 3px rgba(229, 50, 45, .2); flex: none; }
+      h1 { font-size: clamp(2rem, 4.8vw, 3.15rem); line-height: 1.14; letter-spacing: -.025em; margin: 18px 0 16px; font-weight: 800; }
       h1 .hl { color: var(--orange); }
-      .hero-sub { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 24px; max-width: 34rem; }
-      .price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
-      .price-now { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
-      .price-was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: 1.15rem; }
-      .price-tag { background: var(--green); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-      .price-note { color: var(--ink-soft); font-size: .92rem; margin: 0 0 22px; }
+      .hero-sub { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 22px; max-width: 35rem; }
+      .hero-sub b { color: var(--ink); }
+      .price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+      .price-now { font-size: 2.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+      .price-was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: 1.2rem; }
+      .price-tag { background: var(--green); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; align-self: center; }
+      .price-note { color: var(--ink-soft); font-size: .92rem; margin: 0 0 14px; }
+
+      /* Coupon ticket */
+      .coupon {
+        position: relative;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        background: var(--surface); border: 2px dashed var(--orange);
+        border-radius: 16px; padding: 14px 18px; margin: 0 0 20px; max-width: 35rem;
+      }
+      .coupon .c-label { font-size: .8rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+      .coupon .c-code { font-size: 1.45rem; font-weight: 800; letter-spacing: .04em; color: var(--orange-deep); line-height: 1.15; }
+      .coupon .c-note { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+      .coupon .c-main { min-width: 0; }
+      .copy-btn {
+        margin-left: auto; flex: none;
+        background: var(--orange-soft); color: var(--orange-deep);
+        border: 0; border-radius: 10px; padding: 10px 16px;
+        font-family: inherit; font-weight: 800; font-size: .9rem; cursor: pointer;
+        min-height: 42px;
+      }
+      .copy-btn:hover { background: var(--orange); color: #fff; }
+
       .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-      .hero-points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 9px; }
+      .countdown { display: flex; gap: 8px; align-items: stretch; margin-top: 24px; flex-wrap: wrap; }
+      .countdown .cd-label { align-self: center; font-weight: 700; font-size: .9rem; color: var(--ink-soft); margin-right: 2px; }
+      .cd-box {
+        background: var(--navy); color: var(--on-navy); border-radius: 12px;
+        min-width: 58px; text-align: center; padding: 7px 6px 5px;
+      }
+      .cd-box .n { font-size: 1.25rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+      .cd-box .u { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-navy-soft); }
+      .hero-points { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 9px; }
       .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .97rem; }
-      .hero-points .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
-      .hero-points .tick svg { width: 12px; height: 12px; }
+      .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
+      .tick svg { width: 12px; height: 12px; }
 
       /* Phone mockup */
-      .phone-stage { display: flex; justify-content: center; }
+      .phone-stage { display: flex; justify-content: center; position: relative; }
       .phone {
         width: min(340px, 88vw); background: var(--navy); border-radius: 38px; padding: 12px;
         box-shadow: var(--shadow); transform: rotate(2deg);
@@ -148,14 +193,39 @@
       .ps-scene .t { margin-left: auto; color: var(--ink-soft); font-size: .74rem; font-weight: 700; white-space: nowrap; }
       .ps-render { margin-top: 14px; background: var(--orange); color: #fff; text-align: center; font-weight: 800; border-radius: 12px; padding: 12px; font-size: .92rem; }
       .ps-done { margin-top: 10px; text-align: center; font-size: .78rem; font-weight: 700; color: var(--green); }
+      .event-chip {
+        position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%) rotate(-2deg);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 10px 18px; text-align: center; white-space: nowrap;
+        font-weight: 800; font-size: .92rem;
+      }
+      .event-chip small { display: block; font-weight: 700; color: var(--orange-deep); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+      @media (max-width: 900px) { .phone-stage { margin: 8px 0 26px; } }
 
       /* ---------- Sections ---------- */
       section { padding: 58px 0; }
-      .sec-head { max-width: 640px; margin-bottom: 34px; }
+      .sec-head { max-width: 660px; margin-bottom: 34px; }
       .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
       h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 10px; font-weight: 800; }
       .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.02rem; }
       .alt { background: var(--bg-soft); }
+
+      /* Agenda webinar */
+      .agenda { display: grid; gap: 12px; max-width: 820px; }
+      .agenda-item {
+        display: flex; gap: 18px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 20px 22px;
+      }
+      .agenda-item .num {
+        flex: none; width: 44px; height: 44px; border-radius: 14px;
+        background: var(--navy); color: var(--gold);
+        display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
+      }
+      .agenda-item h3 { margin: 2px 0 4px; font-size: 1.08rem; }
+      .agenda-item p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+      .agenda-item:last-child { border-color: var(--orange); background: var(--surface-2); }
+      .agenda-item:last-child .num { background: var(--orange); color: #fff; }
 
       /* Steps */
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -164,6 +234,9 @@
       .step .num { font-size: 2.4rem; font-weight: 800; color: var(--orange); letter-spacing: -.03em; line-height: 1; }
       .step h3 { margin: 12px 0 6px; font-size: 1.12rem; }
       .step p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+      .step p b { color: var(--ink); }
+      .flow .step .num { color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .flow .step .num { color: var(--gold); } }
 
       /* Styles grid */
       .styles-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
@@ -194,35 +267,38 @@
       .outputs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 22px; }
       @media (max-width: 820px) { .outputs ul { grid-template-columns: 1fr; } }
       .outputs li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .95rem; }
-      .outputs .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
-      .outputs .tick svg { width: 12px; height: 12px; }
 
-      /* Pricing */
-      .price-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
+      /* Pricing / package */
+      .price-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 18px; align-items: stretch; }
       @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
       .price-card { background: var(--surface); border: 2px solid var(--orange); border-radius: 24px; padding: 32px 30px; box-shadow: var(--shadow); }
+      @media (max-width: 560px) { .price-card { padding: 26px 20px; } }
       .price-card .lbl { font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-deep); }
       .price-big { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 2px; flex-wrap: wrap; }
       .price-big .now { font-size: 2.9rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
       .price-big .was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: 1.3rem; }
-      .price-card .once { color: var(--ink-soft); font-weight: 600; margin: 0 0 20px; }
-      .incl { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+      .price-card .once { color: var(--ink-soft); font-weight: 600; margin: 0 0 18px; }
+      .price-card .coupon { max-width: none; }
+      .incl { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 11px; }
       .incl li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .97rem; }
-      .incl .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; margin-top: 2px; }
-      .incl .tick svg { width: 12px; height: 12px; }
-      .pay-note { margin-top: 16px; color: var(--ink-soft); font-size: .86rem; text-align: center; }
-      .bonus-card { background: var(--navy); color: var(--on-navy); border-radius: 24px; padding: 32px 30px; display: flex; flex-direction: column; }
-      .bonus-card .tag { align-self: flex-start; background: var(--gold); color: #231a02; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
-      .bonus-card h3 { margin: 16px 0 8px; font-size: 1.45rem; line-height: 1.3; }
+      .incl li small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .88rem; }
+      .pay-note { margin-top: 16px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+      .side-stack { display: grid; gap: 18px; align-content: start; }
+      .bonus-card { background: var(--navy); color: var(--on-navy); border-radius: 24px; padding: 30px; }
+      @media (max-width: 560px) { .bonus-card { padding: 26px 20px; } }
+      .bonus-card .tag { display: inline-block; background: var(--gold); color: #231a02; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+      .bonus-card h3 { margin: 16px 0 8px; font-size: 1.4rem; line-height: 1.3; }
       .bonus-card h3 .gold { color: var(--gold); }
-      .bonus-card p { color: var(--on-navy-soft); margin: 0 0 14px; font-size: .96rem; }
-      .bonus-card .fine { margin-top: auto; font-size: .8rem; color: var(--on-navy-soft); opacity: .85; }
-
-      /* After buy / how to buy */
-      .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
-      .flow .step .num { color: var(--navy); }
-      @media (prefers-color-scheme: dark) { .flow .step .num { color: var(--gold); } }
+      .bonus-card p { color: var(--on-navy-soft); margin: 0 0 12px; font-size: .96rem; }
+      .bonus-card .fine { font-size: .8rem; opacity: .85; margin-bottom: 0; }
+      .jadwal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 30px; }
+      @media (max-width: 560px) { .jadwal-card { padding: 24px 20px; } }
+      .jadwal-card h3 { margin: 0 0 16px; font-size: 1.1rem; }
+      .jadwal-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+      .jadwal-row:first-of-type { border-top: 0; padding-top: 0; }
+      .jadwal-row .k { color: var(--ink-soft); font-weight: 600; }
+      .jadwal-row .v { font-weight: 800; text-align: right; }
+      .jadwal-row .v .hl { color: var(--orange-deep); }
 
       /* FAQ */
       .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
@@ -232,19 +308,24 @@
       .faq summary .chev { flex: none; color: var(--orange); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
       .faq details[open ] summary .chev { transform: rotate(45deg); }
       .faq details p { margin: 0 0 16px; color: var(--ink-soft); font-size: .96rem; }
+      .faq details p b { color: var(--ink); }
 
       /* Final CTA + footer */
-      .final { background: var(--navy); color: var(--on-navy); border-radius: 28px; padding: 44px 34px; text-align: center; }
+      .final { background: var(--navy); color: var(--on-navy); border-radius: 28px; padding: 46px 34px; text-align: center; }
+      @media (max-width: 560px) { .final { padding: 38px 20px; } }
       .final h2 { color: var(--on-navy); }
-      .final p { color: var(--on-navy-soft); max-width: 30rem; margin: 0 auto 24px; }
+      .final p { color: var(--on-navy-soft); max-width: 32rem; margin: 0 auto 20px; }
       .final .price-row { justify-content: center; }
       .final .price-was { color: var(--on-navy-soft); }
-      footer { padding: 34px 0 10px; }
-      .foot { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; color: var(--ink-soft); font-size: .92rem; }
-      .foot a { font-weight: 700; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; min-height: 36px; }
-      .foot a:hover { color: var(--orange-deep); }
+      .final .coupon { margin: 6px auto 24px; background: var(--navy-2); text-align: left; }
+      .final .coupon .c-label, .final .coupon .c-note { color: var(--on-navy-soft); }
+      .final .coupon .c-code { color: var(--gold); }
+      .final-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      footer { padding: 34px 0 14px; }
+      .foot { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; color: var(--ink-soft); font-size: .92rem; }
+      .foot .pay { font-size: .85rem; }
 
-      /* Floating WhatsApp button */
+      /* Floating WhatsApp (desktop) */
       .wa-float {
         position: fixed; right: 18px; z-index: 50;
         bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
@@ -258,19 +339,54 @@
       .wa-float:hover { background: #1c8a4d; }
       .wa-float:active { transform: scale(.97); }
       .wa-float svg { flex: none; width: 24px; height: 24px; }
-      @media (max-width: 480px) { .wa-float { padding: 12px 17px 12px 14px; font-size: .9rem; } }
+
+      /* Sticky CTA (mobile) */
+      .sticky-cta { display: none; }
+      @media (max-width: 720px) {
+        .wa-float { display: none; }
+        body { padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 84px); }
+        .sticky-cta {
+          position: fixed; left: 0; right: 0; z-index: 60;
+          bottom: 0;
+          padding: 10px 14px calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+          background: color-mix(in srgb, var(--surface) 94%, transparent);
+          backdrop-filter: blur(12px);
+          border-top: 1px solid var(--line);
+          display: flex; align-items: center; gap: 12px;
+        }
+        .sticky-cta .s-price { line-height: 1.2; min-width: 0; }
+        .sticky-cta .s-now { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+        .sticky-cta .s-was { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: .85rem; margin-left: 6px; }
+        .sticky-cta .s-note { font-size: .74rem; font-weight: 700; color: var(--orange-deep); white-space: nowrap; }
+        .sticky-cta .s-wa {
+          flex: none; width: 48px; height: 48px; border-radius: 14px;
+          background: #22a35c; color: #fff; display: grid; place-items: center;
+          text-decoration: none; margin-left: auto;
+        }
+        .sticky-cta .s-wa svg { width: 24px; height: 24px; }
+        .sticky-cta .btn { flex: none; padding: 13px 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .wa-float, .faq summary .chev { transition: none; }
+      }
     </style>
   </head>
   <body>
+    <div class="announce">
+      <span class="live-dot" aria-hidden="true"></span>Live Webinar<span class="sep">·</span>Sabtu, 19 Desember 2026<span class="sep">·</span>Jam 20.00 WIB<span class="sep">·</span><span class="promo">Harga promo khusus 50 orang pertama</span>
+    </div>
+
     <header class="topbar">
       <div class="wrap topbar-in">
         <a class="brand" href="#atas"><span class="dot" aria-hidden="true"></span>Vidora <small>by Ruang Mentor</small></a>
         <nav class="navlinks" aria-label="Navigasi">
+          <a href="#materi">Materi Webinar</a>
           <a href="#cara-kerja">Cara Kerja</a>
           <a href="#gaya">Gaya Konten</a>
-          <a href="#mesin">Mesin Render</a>
-          <a href="#harga">Harga</a>
-          <a class="btn btn-orange btn-sm" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20beli%20Vidora%20Rp35.000.%20Mohon%20info%20cara%20bayar%20dan%20aksesnya%20ya." target="_blank" rel="noopener">Beli Vidora via WA</a>
+          <a href="#harga">Isi Paket &amp; Harga</a>
+          <a href="#faq">Tanya Jawab</a>
+          <a class="btn btn-orange btn-sm" href="https://checkout.ruangmentor.id/?produk=vidora" target="_blank" rel="noopener">Daftar Sekarang</a>
         </nav>
       </div>
     </header>
@@ -280,23 +396,38 @@
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
-            <span class="pill">Tools video buat affiliate Shopee &amp; TikTok Shop</span>
-            <h1>Tempel Link Produk, <span class="hl">Jadi Video Jualan.</span></h1>
-            <p class="hero-sub">Kamu cukup tempel link produk. Vidora yang baca foto, nama, harga, toko, dan deskripsinya — terus dibikin storyboard dan video promosi hook–demo–CTA yang siap diposting. Ga perlu syuting, ga perlu ngedit manual.</p>
+            <span class="pill"><span class="live-dot" aria-hidden="true"></span>Live Webinar · Sabtu, 19 Desember 2026 · 20.00 WIB</span>
+            <h1>Bikin Video Affiliate Tinggal Tempel Link, <span class="hl">Belajar Langsung di Webinar Sabtu Ini</span></h1>
+            <p class="hero-sub"><b>Vidora</b> adalah aplikasi pembuat video affiliate dari link produk Shopee &amp; TikTok. Di webinar ini kamu belajar langsung cara pakainya dari awal sampai video jadi — dan pulangnya kamu bawa aplikasinya. Ga perlu syuting, ga perlu ngedit manual.</p>
             <div class="price-row">
-              <span class="price-now">Rp35.000</span>
-              <span class="price-was">Rp100.000</span>
-              <span class="price-tag">Promo</span>
+              <span class="price-now">Rp69.000</span>
+              <span class="price-was">Rp200.000</span>
+              <span class="price-tag">50 orang pertama</span>
             </div>
-            <p class="price-note">Sekali bayar. Bukan langganan. Pembelian diproses langsung via WhatsApp.</p>
+            <p class="price-note">Harga promo khusus 50 orang pertama. Setelah itu harga naik.</p>
+            <div class="coupon">
+              <div class="c-main">
+                <div class="c-label">Gunakan kode kupon di checkout</div>
+                <div class="c-code">RUANGMENTOR</div>
+                <div class="c-note">Biar dapat harga Rp69.000. Jangan sampai lupa diisi ya.</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="RUANGMENTOR">Salin Kode</button>
+            </div>
             <div class="hero-cta">
-              <a class="btn btn-orange" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20beli%20Vidora%20Rp35.000.%20Mohon%20info%20cara%20bayar%20dan%20aksesnya%20ya." target="_blank" rel="noopener">Beli Vidora via WhatsApp</a>
-              <a class="btn btn-ghost" href="#cara-kerja">Lihat Cara Kerjanya</a>
+              <a class="btn btn-orange" href="https://checkout.ruangmentor.id/?produk=vidora" target="_blank" rel="noopener">Daftar Webinar Sekarang</a>
+              <a class="btn btn-wa" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20webinar%20Vidora." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.94 6.45 17.5 2 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.5 0 8.14 3.64 8.14 8.11 0 4.48-3.64 8.12-8.14 8.12Zm4.46-6.08c-.25-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.64.79-.79.96-.14.16-.29.18-.54.06-.25-.12-1.03-.38-1.97-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.18.31-.58.31-1.08.22-1.18-.08-.1-.23-.16-.48-.27Z"/></svg>Tanya via WA</a>
+            </div>
+            <div class="countdown" id="countdown" aria-label="Hitung mundur ke webinar">
+              <span class="cd-label">Webinar dimulai dalam</span>
+              <div class="cd-box"><div class="n" id="cd-d">–</div><div class="u">Hari</div></div>
+              <div class="cd-box"><div class="n" id="cd-h">–</div><div class="u">Jam</div></div>
+              <div class="cd-box"><div class="n" id="cd-m">–</div><div class="u">Menit</div></div>
+              <div class="cd-box"><div class="n" id="cd-s">–</div><div class="u">Detik</div></div>
             </div>
             <ul class="hero-points">
-              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sekali tempel bisa 1–10 link produk sekaligus</li>
-              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>18 gaya konten, bisa diputar otomatis biar ga monoton</li>
-              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hasil akhir: video MP4 + voice-over + subtitle + caption siap copy</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ikut webinar live Sabtu malam, berhalangan hadir tetap dapat rekamannya</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aplikasi Vidora + video bonus daftar Muse tanpa VPN</li>
+              <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Grup diskusi buat lanjut tanya setelah webinar selesai</li>
             </ul>
           </div>
 
@@ -325,16 +456,64 @@
                 <div class="ps-done">✓ Video siap diposting</div>
               </div>
             </div>
+            <div class="event-chip"><small>Live Webinar</small>Sabtu, 19 Des 2026 · 20.00 WIB</div>
           </div>
         </div>
       </div>
 
-      <!-- CARA KERJA -->
-      <section id="cara-kerja" class="alt">
+      <!-- MATERI WEBINAR -->
+      <section id="materi" class="alt">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Cara kerjanya simpel, 3 langkah</h2>
-            <p>Dari link produk mentah sampai video jadi, semua dijalanin Vidora. Kamu tinggal pilih produknya.</p>
+            <h2>Yang dibahas di webinar Sabtu ini</h2>
+            <p>Dibahas langsung sambil praktik, dari link produk mentah sampai video siap upload. Pemula yang belum pernah bikin video affiliate juga bisa ngikutin.</p>
+          </div>
+          <div class="agenda">
+            <div class="agenda-item">
+              <div class="num">1</div>
+              <div>
+                <h3>Tempel link produk Shopee / TikTok</h3>
+                <p>Cara ambil link produk yang benar, tempel ke Vidora, dan biarin foto, nama produk, harga, toko, sama deskripsinya terbaca otomatis. Sekali jalan bisa 1–10 link sekaligus.</p>
+              </div>
+            </div>
+            <div class="agenda-item">
+              <div class="num">2</div>
+              <div>
+                <h3>Pilih gaya video yang cocok sama produkmu</h3>
+                <p>Kenalan sama 18 gaya konten di Vidora, dari POV dan unboxing sampai flash sale. Dibahas juga cara mutar gaya biar kontenmu ga gitu-gitu aja.</p>
+              </div>
+            </div>
+            <div class="agenda-item">
+              <div class="num">3</div>
+              <div>
+                <h3>Generate sampai jadi video MP4</h3>
+                <p>Dari storyboard hook–demo–CTA sampai render jadi film MP4 lengkap dengan voice-over dan subtitle. Pilihan mesin rendernya juga dijelasin, mana yang cocok buat kebutuhanmu.</p>
+              </div>
+            </div>
+            <div class="agenda-item">
+              <div class="num">4</div>
+              <div>
+                <h3>Caption dan hashtag siap posting</h3>
+                <p>Video jadi, caption sama hashtagnya juga disiapin Vidora. Tinggal copy, tempel pas upload, beres.</p>
+              </div>
+            </div>
+            <div class="agenda-item">
+              <div class="num">5</div>
+              <div>
+                <h3>Tanya jawab langsung</h3>
+                <p>Di akhir sesi ada tanya jawab langsung. Yang masih bingung atau mentok pas praktik, bisa langsung ditanyain di tempat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA KERJA VIDORA -->
+      <section id="cara-kerja">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Vidora itu kerjanya gimana</h2>
+            <p>Intinya simpel: kamu yang pilih produknya, Vidora yang ngerjain videonya. Tiga langkah ini yang bakal kamu praktikkan bareng di webinar.</p>
           </div>
           <div class="steps">
             <div class="step">
@@ -357,14 +536,14 @@
       </section>
 
       <!-- GAYA KONTEN -->
-      <section id="gaya">
+      <section id="gaya" class="alt">
         <div class="wrap">
           <div class="sec-head">
             <h2>18 gaya konten dalam satu aplikasi</h2>
-            <p>Satu produk bisa dibikin jadi 1–10 video. Gayanya bisa diputar otomatis, atau pakai gaya yang sama dengan hook yang beda — biar kontenmu ga gitu-gitu aja.</p>
+            <p>Satu produk bisa dibikin jadi 1–10 video. Gayanya bisa diputar otomatis, atau pakai gaya yang sama dengan hook yang beda. Di webinar nanti dibahas cara milihnya.</p>
           </div>
           <div class="styles-bar">
-            <span class="hint">Klik gaya buat nandain favoritmu:</span>
+            <span class="hint">Klik gaya buat nandain yang pengen kamu coba:</span>
             <span class="chip-toggle hint" id="style-count-label">0 dari 18 dipilih</span>
           </div>
           <div class="styles-grid" id="styles-grid"></div>
@@ -373,7 +552,7 @@
       </section>
 
       <!-- MESIN RENDER -->
-      <section id="mesin" class="alt">
+      <section id="mesin">
         <div class="wrap">
           <div class="sec-head">
             <h2>3 mesin render, pilih sesuai kebutuhan</h2>
@@ -410,96 +589,117 @@
         </div>
       </section>
 
-      <!-- HARGA + BONUS -->
-      <section id="harga">
+      <!-- ISI PAKET + HARGA -->
+      <section id="harga" class="alt">
         <div class="wrap">
           <div class="sec-head center">
-            <h2>Sekali bayar, langsung bisa dipakai</h2>
-            <p>Ga ada biaya bulanan. Bayar sekali via WhatsApp, akses Vidora langsung dikirim ke kamu.</p>
+            <h2>Satu paket, semua langsung kebuka</h2>
+            <p>Bayar sekali, aksesnya langsung aktif di member area. Ga nunggu dikirim manual.</p>
           </div>
           <div class="price-grid">
             <div class="price-card">
-              <div class="lbl">Vidora — Akses Penuh</div>
-              <div class="price-big"><span class="now">Rp35.000</span><span class="was">Rp100.000</span></div>
-              <p class="once">Harga promo, sekali bayar.</p>
+              <div class="lbl">Paket Webinar Vidora</div>
+              <div class="price-big"><span class="now">Rp69.000</span><span class="was">Rp200.000</span></div>
+              <p class="once">Harga promo khusus 50 orang pertama. Setelah itu harga naik.</p>
+              <div class="coupon">
+                <div class="c-main">
+                  <div class="c-label">Gunakan kode kupon di checkout</div>
+                  <div class="c-code">RUANGMENTOR</div>
+                  <div class="c-note">Isi kodenya pas checkout biar harganya turun jadi Rp69.000.</div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="RUANGMENTOR">Salin Kode</button>
+              </div>
               <ul class="incl">
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aplikasi Vidora — tempel 1–10 link produk Shopee &amp; TikTok Shop</li>
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Analisis produk otomatis: foto, nama, harga, toko, deskripsi</li>
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>18 gaya konten + storyboard hook–demo–CTA otomatis</li>
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>3 mesin render: Muse, Nexabot, dan Remotion</li>
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Video MP4 + voice-over + subtitle, cover, caption &amp; hashtag</li>
-                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Video tutorial pemakaian, dijelasin langkah demi langkah</li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ikut webinar live<small>Sabtu, 19 Desember 2026, jam 20.00 WIB, ada tanya jawab langsung.</small></span></li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Aplikasi Vidora<small>Tempel 1–10 link produk Shopee &amp; TikTok, 18 gaya konten, 3 mesin render.</small></span></li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Video bonus daftar Muse tanpa VPN<small>Panduan daftar Muse biar kuota render video AI kamu makin lega.</small></span></li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Rekaman webinar<small>Buat yang berhalangan hadir, tetap bisa nonton dan ngikutin materinya.</small></span></li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Grup diskusi<small>Lanjut tanya dan diskusi bareng peserta lain setelah webinar selesai.</small></span></li>
+                <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Akses langsung di member area<small>Habis bayar, paketmu langsung aktif. Tinggal login dan pakai.</small></span></li>
               </ul>
-              <a class="btn btn-orange" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20beli%20Vidora%20Rp35.000.%20Mohon%20info%20cara%20bayar%20dan%20aksesnya%20ya." target="_blank" rel="noopener" style="width:100%;">Beli Vidora via WhatsApp — Rp35.000</a>
-              <p class="pay-note">Klik tombol beli, kamu langsung diarahkan ke WhatsApp buat proses pembayaran dan pengiriman aksesnya.</p>
+              <a class="btn btn-orange" href="https://checkout.ruangmentor.id/?produk=vidora" target="_blank" rel="noopener" style="width:100%;">Daftar Sekarang — Rp69.000</a>
+              <p class="pay-note">Di halaman checkout harganya tampil Rp200.000 dulu. Isi kupon <b>RUANGMENTOR</b>, klik pakai, harganya langsung turun jadi Rp69.000.</p>
             </div>
-            <div class="bonus-card">
-              <span class="tag">Bonus Pembelian</span>
-              <h3>Panduan daftar Muse, klaim token tambahan sampai <span class="gold">1 Milyar</span></h3>
-              <p>Setiap pembelian Vidora dapat bonus panduan cara daftar Muse dan klaim token tambahannya — biar kuota render video AI kamu makin lega.</p>
-              <p>Panduannya dikirim bareng akses Vidora habis kamu beli, tinggal ikutin langkahnya — dijelasin juga di video tutorial bonusnya.</p>
-              <p class="fine">Jumlah token yang didapat mengikuti penawaran yang tampil di aplikasi Muse saat kamu daftar.</p>
+            <div class="side-stack">
+              <div class="jadwal-card">
+                <h3>Jadwal webinarnya</h3>
+                <div class="jadwal-row"><span class="k">Hari &amp; tanggal</span><span class="v">Sabtu, 19 Desember 2026</span></div>
+                <div class="jadwal-row"><span class="k">Jam mulai</span><span class="v"><span class="hl">20.00 WIB</span></span></div>
+                <div class="jadwal-row"><span class="k">Format</span><span class="v">Live + tanya jawab</span></div>
+                <div class="jadwal-row"><span class="k">Kalau berhalangan</span><span class="v">Dapat rekamannya</span></div>
+                <div class="jadwal-row"><span class="k">Setelah webinar</span><span class="v">Grup diskusi</span></div>
+              </div>
+              <div class="bonus-card">
+                <span class="tag">Bonus di Paket Ini</span>
+                <h3>Video bonus daftar Muse <span class="gold">tanpa VPN</span></h3>
+                <p>Salah satu mesin render Vidora pakai Muse. Di paket ini kamu dapat video bonus cara daftar Muse tanpa VPN, sekalian cara klaim token tambahannya biar kuota render kamu makin lega.</p>
+                <p class="fine">Jumlah token yang didapat mengikuti penawaran yang tampil di aplikasi Muse saat kamu daftar.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CARA BELI -->
-      <section id="cara-beli" class="alt">
+      <!-- CARA DAFTAR -->
+      <section id="cara-daftar">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Cara belinya</h2>
-            <p>Untuk sekarang pembelian diproses manual lewat WhatsApp, biar Vidora bisa langsung launching. Habis bayar, aksesnya dikirim langsung ke kamu.</p>
+            <h2>Cara daftarnya</h2>
+            <p>Tiga langkah, semua otomatis. Yang penting jangan lupa isi kuponnya.</p>
           </div>
-          <div class="flow">
+          <div class="steps flow">
             <div class="step">
               <div class="num">01</div>
-              <h3>Klik tombol Beli Vidora</h3>
-              <p>Kamu langsung diarahkan ke WhatsApp dengan pesan pembelian yang sudah terisi. Tinggal kirim pesannya.</p>
+              <h3>Klik tombol Daftar</h3>
+              <p>Kamu langsung diarahkan ke halaman checkout Vidora. Isi nama, email, nomor WhatsApp, dan password buat akun member area kamu.</p>
             </div>
             <div class="step">
               <div class="num">02</div>
-              <h3>Bayar Rp35.000</h3>
-              <p>Selesaikan pembayaran sesuai arahan di WhatsApp, lalu kirim bukti bayarnya di chat yang sama biar langsung dicek.</p>
+              <h3>Isi kupon RUANGMENTOR</h3>
+              <p>Di checkout harganya tampil <b>Rp200.000</b> dulu. Isi kode kupon <b>RUANGMENTOR</b>, klik pakai, harganya turun jadi <b>Rp69.000</b>. Kupon ini khusus 50 orang pertama.</p>
             </div>
             <div class="step">
               <div class="num">03</div>
-              <h3>Akses dikirim ke kamu</h3>
-              <p>Habis pembayaran terkonfirmasi, link download Vidora berupa Google Drive plus video tutorial bonusnya dikirim lewat WhatsApp. Tinggal download dan pakai.</p>
+              <h3>Bayar, akses langsung aktif</h3>
+              <p>Selesaikan pembayaran lewat QRIS atau virtual account. Habis bayar, akses webinar dan aplikasi Vidora langsung kebuka di member area kamu.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- FAQ -->
-      <section id="faq">
+      <section id="faq" class="alt">
         <div class="wrap">
           <div class="sec-head center">
             <h2>Sering ditanyakan</h2>
           </div>
           <div class="faq">
             <details>
-              <summary>Vidora itu aplikasi apa?<span class="chev" aria-hidden="true">+</span></summary>
-              <p>Vidora adalah aplikasi pembuat video promosi buat affiliate. Kamu tempel link produk Shopee atau TikTok Shop, Vidora membaca data produknya secara otomatis, lalu menyusun storyboard dan merender video promosi hook–demo–CTA yang siap diposting.</p>
+              <summary>Saya pemula banget, bisa ikut ga?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Bisa. Webinarnya dibahas dari awal: tempel link produk, pilih gaya, generate sampai jadi MP4. Kamu ga perlu bisa ngedit video dulu, karena yang ngerjain videonya Vidora. Di akhir juga ada tanya jawab langsung kalau ada yang belum jelas.</p>
             </details>
             <details>
-              <summary>Bayarnya sekali atau langganan?<span class="chev" aria-hidden="true">+</span></summary>
-              <p>Sekali bayar Rp35.000 (harga promo dari Rp100.000). Ga ada biaya bulanan buat akses Vidoranya.</p>
+              <summary>Butuh laptop apa buat ikut dan praktik?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Buat ikut webinarnya, HP atau laptop biasa sudah cukup. Buat praktik generate video, lebih nyaman pakai laptop atau komputer dengan koneksi internet yang stabil. Kamu ga perlu kamera atau alat syuting apa pun.</p>
             </details>
             <details>
-              <summary>Habis bayar, saya dapatnya di mana?<span class="chev" aria-hidden="true">+</span></summary>
-              <p>Link download Vidora berupa Google Drive dan video tutorial bonusnya dikirim lewat WhatsApp begitu pembayaranmu terkonfirmasi.</p>
+              <summary>Kalau Sabtu malam saya berhalangan hadir gimana?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Tenang, kamu tetap dapat <b>rekaman webinarnya</b>. Jadi materinya tetap bisa kamu tonton dan praktikkan sendiri kapan sempat. Aplikasi Vidora dan bonus lainnya juga tetap kamu dapat.</p>
             </details>
             <details>
-              <summary>Cara pakainya susah ga?<span class="chev" aria-hidden="true">+</span></summary>
-              <p>Ga. Alurnya cuma tempel link, pilih gaya, render. Buat yang baru pertama kali, ada video tutorial yang jelasin pemakaiannya langkah demi langkah, dikirim bareng akses Vidoranya.</p>
+              <summary>Grup diskusinya buat apa?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Buat lanjut tanya setelah webinar selesai. Kalau pas praktik sendiri ada yang mentok, kamu bisa tanya dan diskusi bareng peserta lain di grup, ga harus nunggu webinar berikutnya.</p>
             </details>
             <details>
-              <summary>Bonus token Muse itu gimana?<span class="chev" aria-hidden="true">+</span></summary>
-              <p>Setiap pembelian Vidora dapat bonus panduan daftar Muse dan cara klaim token tambahannya sampai 1 Milyar, mengikuti penawaran yang tampil di aplikasi Muse saat kamu daftar. Panduannya dikirim bareng akses Vidora dan dijelasin di video tutorial bonusnya.</p>
+              <summary>Cara pakai kupon RUANGMENTOR gimana?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Klik tombol Daftar, kamu masuk ke halaman checkout. Di sana harganya tampil Rp200.000 dulu. Isi kode <b>RUANGMENTOR</b> di kolom kupon, klik pakai, harganya langsung turun jadi <b>Rp69.000</b>. Kupon ini khusus 50 orang pertama — kalau kuotanya habis, kuponnya ga bisa dipakai lagi dan harga balik naik.</p>
             </details>
             <details>
-              <summary>Bisa bikin video buat produk apa saja?<span class="chev" aria-hidden="true">+</span></summary>
+              <summary>Akses aplikasinya dapat di mana?<span class="chev" aria-hidden="true">+</span></summary>
+              <p>Di <b>member area Ruang Mentor</b>. Habis pembayaranmu selesai, paket webinar dan aplikasi Vidora langsung aktif di akunmu. Tinggal login pakai email dan password yang kamu daftarkan pas checkout.</p>
+            </details>
+            <details>
+              <summary>Vidora bisa buat produk apa saja?<span class="chev" aria-hidden="true">+</span></summary>
               <p>Bisa buat produk apa pun yang ada link-nya di Shopee atau TikTok Shop. Satu produk bisa dibikin 1–10 video dengan 18 pilihan gaya konten, dari POV dan unboxing sampai flash sale.</p>
             </details>
           </div>
@@ -510,13 +710,24 @@
       <section style="padding-top:0;">
         <div class="wrap">
           <div class="final">
-            <h2>Mulai bikin video jualan tanpa syuting</h2>
-            <p>Tempel link produk pertamamu hari ini. Vidora yang ngerjain sisanya.</p>
+            <h2>Sabtu malam belajar, besoknya tinggal produksi video</h2>
+            <p>Live webinar Sabtu, 19 Desember 2026 jam 20.00 WIB. Harga promo Rp69.000 khusus 50 orang pertama, setelah itu harga naik.</p>
             <div class="price-row">
-              <span class="price-now">Rp35.000</span>
-              <span class="price-was">Rp100.000</span>
+              <span class="price-now">Rp69.000</span>
+              <span class="price-was">Rp200.000</span>
             </div>
-            <a class="btn btn-orange" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20beli%20Vidora%20Rp35.000.%20Mohon%20info%20cara%20bayar%20dan%20aksesnya%20ya." target="_blank" rel="noopener">Beli Vidora via WhatsApp</a>
+            <div class="coupon">
+              <div class="c-main">
+                <div class="c-label">Gunakan kode kupon di checkout</div>
+                <div class="c-code">RUANGMENTOR</div>
+                <div class="c-note">Biar dapat harga Rp69.000, khusus 50 orang pertama.</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="RUANGMENTOR">Salin Kode</button>
+            </div>
+            <div class="final-cta">
+              <a class="btn btn-orange" href="https://checkout.ruangmentor.id/?produk=vidora" target="_blank" rel="noopener">Daftar Webinar Sekarang</a>
+              <a class="btn btn-wa" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20webinar%20Vidora." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.94 6.45 17.5 2 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.5 0 8.14 3.64 8.14 8.11 0 4.48-3.64 8.12-8.14 8.12Zm4.46-6.08c-.25-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.64.79-.79.96-.14.16-.29.18-.54.06-.25-.12-1.03-.38-1.97-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.18.31-.58.31-1.08.22-1.18-.08-.1-.23-.16-.48-.27Z"/></svg>Tanya via WA</a>
+            </div>
           </div>
         </div>
       </section>
@@ -525,16 +736,80 @@
     <footer>
       <div class="wrap foot">
         <span>© 2026 Ruang Mentor · Vidora</span>
+        <span class="pay">Pembayaran diproses oleh Deka Craft, mitra pembayaran resmi Ruang Mentor.</span>
       </div>
     </footer>
 
-    <a class="wa-float" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20Vidora." target="_blank" rel="noopener" aria-label="Tanya-tanya dulu lewat WhatsApp">
+    <a class="wa-float" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20webinar%20Vidora." target="_blank" rel="noopener" aria-label="Tanya-tanya dulu lewat WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.94 6.45 17.5 2 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.5 0 8.14 3.64 8.14 8.11 0 4.48-3.64 8.12-8.14 8.12Zm4.46-6.08c-.25-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.64.79-.79.96-.14.16-.29.18-.54.06-.25-.12-1.03-.38-1.97-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.18.31-.58.31-1.08.22-1.18-.08-.1-.23-.16-.48-.27Z"/></svg>
       Tanya via WA
     </a>
 
+    <div class="sticky-cta">
+      <div class="s-price">
+        <div><span class="s-now">Rp69.000</span><span class="s-was">Rp200.000</span></div>
+        <div class="s-note">Kupon: RUANGMENTOR · 50 pertama</div>
+      </div>
+      <a class="s-wa" href="https://wa.me/6281392974723?text=Halo%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20webinar%20Vidora." target="_blank" rel="noopener" aria-label="Tanya-tanya dulu lewat WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.94 6.45 17.5 2 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.5 0 8.14 3.64 8.14 8.11 0 4.48-3.64 8.12-8.14 8.12Zm4.46-6.08c-.25-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.64.79-.79.96-.14.16-.29.18-.54.06-.25-.12-1.03-.38-1.97-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.18.31-.58.31-1.08.22-1.18-.08-.1-.23-.16-.48-.27Z"/></svg>
+      </a>
+      <a class="btn btn-orange" href="https://checkout.ruangmentor.id/?produk=vidora" target="_blank" rel="noopener">Daftar</a>
+    </div>
+
     <script>
       (function () {
+        /* Countdown ke webinar: Sabtu 19 Desember 2026, 20.00 WIB */
+        var target = new Date("2026-12-19T20:00:00+07:00").getTime();
+        var dEl = document.getElementById("cd-d");
+        var hEl = document.getElementById("cd-h");
+        var mEl = document.getElementById("cd-m");
+        var sEl = document.getElementById("cd-s");
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function tickCountdown() {
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            dEl.textContent = "0"; hEl.textContent = "00";
+            mEl.textContent = "00"; sEl.textContent = "00";
+            return;
+          }
+          var totalSec = Math.floor(diff / 1000);
+          dEl.textContent = Math.floor(totalSec / 86400);
+          hEl.textContent = pad(Math.floor(totalSec % 86400 / 3600));
+          mEl.textContent = pad(Math.floor(totalSec % 3600 / 60));
+          sEl.textContent = pad(totalSec % 60);
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+
+        /* Salin kode kupon */
+        var copyBtns = document.querySelectorAll("[data-copy]");
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var code = btn.getAttribute("data-copy");
+            var done = function () {
+              var old = btn.textContent;
+              btn.textContent = "Tersalin ✓";
+              setTimeout(function () { btn.textContent = old; }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code, done); });
+            } else {
+              fallbackCopy(code, done);
+            }
+          });
+        });
+        function fallbackCopy(text, done) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { /* kode tetap kelihatan di halaman */ }
+          document.body.removeChild(ta);
+        }
+
+        /* 18 gaya konten */
         var styles = [
           ["POV", "Sudut pandang orang pertama — penonton ngerasa lagi pakai produknya sendiri."],
           ["Unboxing", "Momen buka paket yang selalu bikin penasaran, dari segel sampai isi dalamnya."],
